@@ -1,10 +1,10 @@
 
 import tkinter as tk
 
-# ساخت پنجره اصلی
+# تنظیمات پنجره اصلی
 root = tk.Tk()
 root.title("ماشین حساب")
-root.geometry("320x430")
+root.geometry("340x460")
 root.resizable(False, False)
 root.configure(bg="#202124")
 
@@ -18,17 +18,21 @@ display = tk.Entry(
     justify="right",
     bg="#303134",
     fg="white",
+    insertbackground="white",
     bd=0
 )
 display.pack(fill="x", padx=15, pady=20, ipady=15)
 
 
-# مدیریت کلیک دکمه ها
+# افزودن مقدار به صفحه نمایش
 def click(value):
-    expression.set(expression.get() + str(value))
+    if value == "^":
+        expression.set(expression.get() + "**")
+    else:
+        expression.set(expression.get() + str(value))
 
 
-# پاک کردن صفحه
+# پاک کردن عبارت
 def clear():
     expression.set("")
 
@@ -53,21 +57,31 @@ buttons = [
     ["7", "8", "9", "*"],
     ["4", "5", "6", "-"],
     ["1", "2", "3", "+"],
-    ["0", ".", "⌫", "="]
+    ["0", ".", "^", "="],
+    ["⌫", "", "", ""]
 ]
+
 
 # ساخت دکمه ها
 for row in buttons:
+
     frame = tk.Frame(root, bg="#202124")
     frame.pack(expand=True, fill="both")
 
     for item in row:
+
+        if item == "":
+            continue
+
         if item == "C":
             command = clear
+
         elif item == "⌫":
             command = backspace
+
         elif item == "=":
             command = calculate
+
         else:
             command = lambda x=item: click(x)
 
@@ -82,6 +96,7 @@ for row in buttons:
             bd=0,
             command=command
         )
+
         btn.pack(
             side="left",
             expand=True,
@@ -89,6 +104,7 @@ for row in buttons:
             padx=3,
             pady=3
         )
+
 
 # اجرای برنامه
 root.mainloop()
